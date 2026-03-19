@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Sovereign M | Performance Mode</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --m-blue:#1c69d4;
+  --m-purple:#7f3fd4;
+  --m-red:#e10600;
+  --bg:#05060a;
+}
+
+body{
+  background:var(--bg);
+  color:white;
+  font-family:'IBM Plex Sans',system-ui;
+  overflow-x:hidden;
+}
+
+/* ===== VERY VISIBLE BACKGROUND ===== */
+.ambient{
+  position:fixed;
+  inset:-30%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(28,105,212,.45), transparent 35%),
+    radial-gradient(circle at 50% 80%, rgba(127,63,212,.35), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(225,6,0,.45), transparent 35%);
+  filter:blur(60px);
+  transition:transform .05s linear;
+  z-index:-1;
+}
+
+/* ===== BMW M LIGHT BAR ===== */
+.m-bar{
+  height:4px;
+  background:linear-gradient(90deg,var(--m-blue),var(--m-purple),var(--m-red));
+  animation:sweep 2s linear infinite;
+}
+@keyframes sweep{
+  0%{filter:hue-rotate(0deg)}
+  100%{filter:hue-rotate(360deg)}
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+.reveal{animation:slideUp .45s ease-out}
+
+@keyframes enginePulse{
+  0%,100%{box-shadow:0 0 0 rgba(225,6,0,.4)}
+  50%{box-shadow:0 0 30px rgba(225,6,0,.8)}
+}
+
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-2px)}
+  50%{transform:translateX(2px)}
+  75%{transform:translateX(-2px)}
+  100%{transform:translateX(0)}
+}
+
+@keyframes spin{
+  from{transform:rotate(0)}
+  to{transform:rotate(360deg)}
+}
+
+/* ===== CONSOLE ===== */
+.console{
+  background:linear-gradient(180deg,#161922,#090b10);
+  border:2px solid var(--m-red);
+  box-shadow:0 0 40px rgba(225,6,0,.6);
+  animation:enginePulse 2s infinite;
+}
+
+.send-btn{
+  background:var(--m-red);
+  animation:enginePulse 1.5s infinite;
+}
+
+::-webkit-scrollbar{width:0}
+</style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+<div class="ambient" id="ambient"></div>
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur-xl">
+  <div class="m-bar"></div>
+  <div class="max-w-3xl mx-auto px-6 py-5 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <span class="w-3 h-3 bg-[var(--m-blue)] rounded-full"></span>
+      <span class="w-3 h-3 bg-[var(--m-purple)] rounded-full"></span>
+      <span class="w-3 h-3 bg-[var(--m-red)] rounded-full"></span>
+      <span class="tracking-[.35em] uppercase text-sm text-white/70 ml-3">
+        Nexus Sovereign M
+      </span>
+    </div>
+    <button onclick="clearChat()" class="text-xs tracking-widest text-white/40 hover:text-white">
+      CLEAR
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="stream" class="flex-1 max-w-3xl mx-auto pt-40 pb-72 px-6 space-y-16">
+  <div class="reveal">
+    <h1 class="text-6xl font-semibold">
+      PERFORMANCE MODE ENABLED<br>
+      <span class="text-white/40">Motorsport-grade AI</span>
+    </h1>
+  </div>
+</main>
+
+<!-- CONSOLE -->
+<div class="fixed bottom-8 w-full z-50 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="console rounded-3xl flex items-end gap-3 px-4 py-3" id="console">
+      <textarea id="input"
+        rows="1"
+        placeholder="ISSUE COMMAND"
+        class="flex-1 bg-transparent outline-none resize-none text-lg placeholder:text-white/30"></textarea>
+
+      <button onclick="send()" class="send-btn w-12 h-12 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== STRONG PARALLAX ===== */
+document.addEventListener("mousemove",e=>{
+  ambient.style.transform=
+    `translate(${(e.clientX/window.innerWidth-.5)*40}px,
+               ${(e.clientY/window.innerHeight-.5)*40}px)`;
+});
+
+const stream=document.getElementById("stream");
+const input=document.getElementById("input");
+const consoleBox=document.getElementById("console");
+let history=[],idx=0;
+
+input.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}
+  if(e.key==="ArrowUp"){input.value=history[--idx]||input.value}
+  if(e.key==="ArrowDown"){input.value=history[++idx]||""}
+});
+
+function clearChat(){
+  stream.innerHTML="";
+}
+
+function send(){
+  const text=input.value.trim();
+  if(!text)return;
+  history.push(text);idx=history.length;
+
+  consoleBox.style.animation="shake .3s";
+
+  stream.insertAdjacentHTML("beforeend",`
+    <div class="reveal">
+      <div class="text-xs tracking-widest uppercase text-white/40">DIRECTIVE</div>
+      <div class="text-2xl mt-2">${text}</div>
+    </div>`);
+
+  input.value="";
+  setTimeout(()=>respond(),700);
+}
+
+function respond(){
+  const id="r"+Date.now();
+  stream.insertAdjacentHTML("beforeend",`
+    <div class="reveal space-y-3">
+      <div class="flex items-center gap-3">
+        <div class="w-5 h-5 border-2 border-[var(--m-red)] rounded-full animate-[spin_1s_linear_infinite]"></div>
+        <span class="text-xs tracking-widest uppercase text-white/40">ENGINE RUNNING</span>
+      </div>
+      <div id="${id}" class="text-xl text-white/70"></div>
+    </div>`);
+
+  const outputs=[
+    "High-performance systems synchronized. Output calibrated for maximum torque and precision.",
+    "Motorsport intelligence engaged. Strategic response delivered with race-grade accuracy.",
+    "Performance analysis complete. Optimized intelligence deployed at full throttle."
+  ];
+  const text=outputs[Math.floor(Math.random()*outputs.length)];
+  let i=0;
+
+  const t=setInterval(()=>{
+    document.getElementById(id).innerHTML=text.slice(0,i);
+    i++;
+    if(i>text.length)clearInterval(t);
+    window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+  },20);
+}
+</script>
+
+</body>
+</html>
