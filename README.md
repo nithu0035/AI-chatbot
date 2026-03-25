@@ -1,7 +1,6 @@
-# 🤖 AI Chatbot 
+# 🤖 AI Chatbot                                                                                                   
 
-A full-stack AI chatbot with semantic search (RAG), voice transcription, text-to-speech, user authentication, and a React frontend — powered by OpenAI and FastAPI.
-
+AI chatbot with semantic search (RAG), voice transcription, text-to-speech, user authentication, and a React frontend — powered by OpenAI and FastAPI.
 ---
 
 ##  Features
