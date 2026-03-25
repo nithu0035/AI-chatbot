@@ -1,58 +1,147 @@
-# 🤖 AI Chatbot
+# 🤖 AI Chatbot 
 
-An intelligent chatbot application powered by AI, built to handle conversational interactions in real time.
+A full-stack AI chatbot with semantic search (RAG), voice transcription, text-to-speech, user authentication, and a React frontend — powered by OpenAI and FastAPI.
 
-## 🚀 Features
+---
 
-- Natural language understanding and responses
-- Real-time chat interface
-- Easy to set up and customize
-- Lightweight and fast
+##  Features
 
-## 🛠️ Tech Stack
+- 💬 **AI Chat** — Powered by OpenAI GPT (gpt-3.5-turbo) with personality modes: Friendly, Professional, Sarcastic, Motivational
+- 🔍 **Semantic RAG** — ChromaDB-backed knowledge base with semantic search using OpenAI embeddings
+- 🎙️ **Voice Input** — Whisper-based audio transcription endpoint
+- 🔊 **Text-to-Speech** — gTTS integration for audio responses
+- 🔐 **Authentication** — JWT-based user login with SQLite storage
+- 📊 **Usage Tracking** — Per-user token and cost accounting
+- 🐳 **Docker Ready** — Full Docker Compose setup for local development
+- ✅ **CI/CD** — GitHub Actions workflow with integration tests
 
-- **Frontend:** HTML / CSS / JavaScript (or React)
-- **Backend:** Python / Node.js
-- **AI Model:** OpenAI / Anthropic Claude / Custom Model
+---
 
-## 📦 Installation
+##  Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 18, Axios |
+| Backend | Python, FastAPI, Uvicorn |
+| AI | OpenAI GPT, Whisper, Embeddings |
+| Vector DB | ChromaDB |
+| Auth | JWT (PyJWT) |
+| Database | SQLite |
+| TTS | gTTS |
+| Deployment | Docker, Render, Hugging Face |
+
+---
+
+##  Project Structure
+```
+ai-chatbot/
+├── backend/
+│   ├── app.py              # FastAPI backend (chat, auth, RAG, TTS, Whisper)
+│   ├── requirements.txt    # Python dependencies
+│   └── Dockerfile
+├── frontend-react/
+│   ├── src/
+│   │   ├── App.js          # React UI (chat, auth, KB upload, audio)
+│   │   └── index.css
+│   └── package.json
+├── tests/
+│   ├── integration_api_test.py
+│   └── test_integration_endpoints.py
+├── deploy/
+│   ├── docker_deploy.md
+│   ├── render.md
+│   └── hf_instructions.md
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+##  Setup & Installation
+
+### Prerequisites
+- Python 3.11+
+- Node.js 18+
+- OpenAI API Key
+
+### 1. Clone the repository
 ```bash
-# Clone the repository
 git clone https://github.com/nithu0035/AI-chatbot.git
-
-# Navigate into the project
-cd AI-chatbot
-
-# Install dependencies
-npm install        # for Node.js
-# or
-pip install -r requirements.txt   # for Python
+cd AI-chatbot/ai-chatbot
 ```
 
-## ▶️ Usage
+### 2. Backend Setup
 ```bash
-# Start the app
+cd backend
+pip install -r requirements.txt
+```
+
+Create a `.env` file:
+```
+OPENAI_API_KEY=your_openai_api_key_here
+JWT_SECRET=your_secret_key_here
+```
+
+Start the backend:
+```bash
+uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+### 3. Frontend Setup
+```bash
+cd frontend-react
+npm install
 npm start
-# or
-python app.py
 ```
 
-Then open your browser and go to `http://localhost:3000`
+Open your browser at `http://localhost:3000`
 
-## 📁 Project Structure
-```
-AI-chatbot/
-├── src/
-│   ├── components/
-│   └── app.js
-├── public/
-├── README.md
-└── package.json
+---
+
+## 🐳 Run with Docker
+```bash
+# From the ai-chatbot/ directory
+OPENAI_API_KEY=your_key JWT_SECRET=your_secret docker-compose up --build
 ```
 
-## 🤝 Contributing
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend API | http://localhost:8000 |
 
-Pull requests are welcome! For major changes, please open an issue first to discuss what you'd like to change.
+---
+
+##  API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Health check |
+| POST | `/register` | Register a new user |
+| POST | `/login` | Login and get JWT token |
+| POST | `/chat` | Send a message and get AI reply |
+| POST | `/transcribe` | Upload audio for Whisper transcription |
+| POST | `/tts` | Convert text to speech |
+| POST | `/upload-kb` | Upload document to knowledge base |
+
+---
+
+##  Running Tests
+```bash
+cd tests
+pip install pytest httpx
+pytest integration_api_test.py
+```
+
+---
+
+##  Deployment
+
+See the `deploy/` folder for step-by-step guides:
+- **Docker** → `deploy/docker_deploy.md`
+- **Render** → `deploy/render.md`
+- **Hugging Face Spaces** → `deploy/hf_instructions.md`
+
+---
 
 ## 📄 License
 
