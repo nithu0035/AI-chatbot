@@ -1,152 +1,80 @@
-# 🤖 AI Chatbot                                                                                                   
+# 🤖 AI Chatbot
 
-AI chatbot with semantic search (RAG), voice transcription, text-to-speech, user authentication, and a React frontend — powered by OpenAI and FastAPI.
----
-
-##  Features
-
-- 💬 **AI Chat** — Powered by OpenAI GPT (gpt-3.5-turbo) with personality modes: Friendly, Professional, Sarcastic, Motivational
-- 🔍 **Semantic RAG** — ChromaDB-backed knowledge base with semantic search using OpenAI embeddings
-- 🎙️ **Voice Input** — Whisper-based audio transcription endpoint
-- 🔊 **Text-to-Speech** — gTTS integration for audio responses
-- 🔐 **Authentication** — JWT-based user login with SQLite storage
-- 📊 **Usage Tracking** — Per-user token and cost accounting
-- 🐳 **Docker Ready** — Full Docker Compose setup for local development
-- ✅ **CI/CD** — GitHub Actions workflow with integration tests
+A production-ready AI chatbot built with **FastAPI, LangChain, ChromaDB, and OpenAI**, supporting Retrieval-Augmented Generation (RAG), semantic search, voice transcription, text-to-speech, and secure user authentication.
 
 ---
 
-##  Tech Stack
+## Preview
+<img width="1536" height="1024" alt="chatbot" src="https://github.com/user-attachments/assets/b7b17242-79e9-4f6c-88ec-0590cd11f420" />
 
-| Layer | Technology |
-|---|---|
-| Frontend | React 18, Axios |
-| Backend | Python, FastAPI, Uvicorn |
-| AI | OpenAI GPT, Whisper, Embeddings |
+## Key Features
+
+- Retrieval-Augmented Generation (RAG)
+- Semantic Search with ChromaDB
+- AI Chat using OpenAI
+- Voice-to-Text (Whisper)
+- Text-to-Speech
+- JWT Authentication
+- Document Upload
+- Docker Deployment
+
+
+
+## Tech Stack
+
+| Category | Technologies |
+|----------|--------------|
+| Frontend | React |
+| Backend | FastAPI |
+| AI | OpenAI, LangChain |
 | Vector DB | ChromaDB |
-| Auth | JWT (PyJWT) |
 | Database | SQLite |
-| TTS | gTTS |
-| Deployment | Docker, Render, Hugging Face |
+| Deployment | Docker |
 
----
 
-##  Project Structure
-```
-ai-chatbot/
-├── backend/
-│   ├── app.py              # FastAPI backend (chat, auth, RAG, TTS, Whisper)
-│   ├── requirements.txt    # Python dependencies
-│   └── Dockerfile
-├── frontend-react/
-│   ├── src/
-│   │   ├── App.js          # React UI (chat, auth, KB upload, audio)
-│   │   └── index.css
-│   └── package.json
-├── tests/
-│   ├── integration_api_test.py
-│   └── test_integration_endpoints.py
-├── deploy/
-│   ├── docker_deploy.md
-│   ├── render.md
-│   └── hf_instructions.md
-├── docker-compose.yml
-└── README.md
+
+## Project Structure
+
+```text
+backend/
+frontend-react/
+tests/
+deploy/
+README.md
+docker-compose.yml
 ```
 
----
 
-##  Setup & Installation
+## Quick Start
 
-### Prerequisites
-- Python 3.11+
-- Node.js 18+
-- OpenAI API Key
-
-### 1. Clone the repository
 ```bash
 git clone https://github.com/nithu0035/AI-chatbot.git
-cd AI-chatbot/ai-chatbot
+
+cd AI-chatbot
+
+docker-compose up --build
 ```
 
-### 2. Backend Setup
-```bash
-cd backend
-pip install -r requirements.txt
+
+## Repository
+
+```
+FastAPI
+LangChain
+RAG
+Whisper
+JWT
+Docker
+React
 ```
 
-Create a `.env` file:
-```
-OPENAI_API_KEY=your_openai_api_key_here
-JWT_SECRET=your_secret_key_here
-```
 
-Start the backend:
-```bash
-uvicorn app:app --host 0.0.0.0 --port 8000
-```
+## Author
 
-### 3. Frontend Setup
-```bash
-cd frontend-react
-npm install
-npm start
-```
+Gudipatoju Nitesh
 
-Open your browser at `http://localhost:3000`
+Portfolio:
+https://nithu0035.github.io/Portfolio-Website
 
----
-
-## 🐳 Run with Docker
-```bash
-# From the ai-chatbot/ directory
-OPENAI_API_KEY=your_key JWT_SECRET=your_secret docker-compose up --build
-```
-
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:3000 |
-| Backend API | http://localhost:8000 |
-
----
-
-##  API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Health check |
-| POST | `/register` | Register a new user |
-| POST | `/login` | Login and get JWT token |
-| POST | `/chat` | Send a message and get AI reply |
-| POST | `/transcribe` | Upload audio for Whisper transcription |
-| POST | `/tts` | Convert text to speech |
-| POST | `/upload-kb` | Upload document to knowledge base |
-
----
-
-##  Running Tests
-```bash
-cd tests
-pip install pytest httpx
-pytest integration_api_test.py
-```
-
----
-
-##  Deployment
-
-See the `deploy/` folder for step-by-step guides:
-- **Docker** → `deploy/docker_deploy.md`
-- **Render** → `deploy/render.md`
-- **Hugging Face Spaces** → `deploy/hf_instructions.md`
-
----
-
-## 📄 License
-
-[MIT](https://choosealicense.com/licenses/mit/)
-
-## 👤 Author
-
-**Gudipatoju Nitesh**  
-GitHub: [@nithu0035](https://github.com/nithu0035)
+LinkedIn:
+https://linkedin.com/in/nitesh-gudipatoju
